@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Meghavarnam Sarees</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #FFF8F5;
+  color: #2C2C2C;
+}
+
+/* HEADER */
+.header {
+  background: rgba(255, 250, 247, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 20px 0 10px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+/* LOGO */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'Playfair Display';
+  font-size: 36px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  color: #111;
+}
+
+.logo span {
+  background: linear-gradient(45deg, #D4AF37, #FFD700, #B8962E);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* LOGO IMAGE */
+.logo img {
+  height: 80px;   /* adjust if needed */
+  width: auto;
+  border-radius: 6px; /* optional */
+}
+
+/* NAVBAR */
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding-bottom: 15px;
+  flex-wrap: wrap; /* allows wrapping on mobile */
+}
+
+@media(max-width: 600px) {
+  .nav {
+    gap: 15px;
+  }
+
+  .nav a {
+    font-size: 13px;
+  }
+}
+
+.nav a {
+  text-decoration: none;
+  color: #C9A646; /* soft gold */
+  font-size: 15px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.nav a {
+  position: relative;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0%;
+  height: 2px;
+  background: black;
+  transition: 0.3s;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: #000; /* BLACK on hover */
+  background: rgba(0,0,0,0.05); /* light subtle bg */
+}
+
+
+@media(max-width: 600px) {
+  .logo {
+    font-size: 24px;
+    flex-direction: column; /* stack logo + text */
+  }
+
+  .logo img {
+    height: 60px;
+  }
+}
+
+
+/* HERO WITH YOUR IMAGE */
+
+@media(max-width: 600px) {
+  .hero {
+    height: 90vh;
+    padding: 20px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+}
+
+.hero {
+  height: 120vh;
+  background: url('images/my-banner2.png') center top / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+/* DARK OVERLAY */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+}
+
+.hero-content {
+  position: relative;
+  max-width: 600px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display';
+  font-size: 52px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+/* BUTTON */
+.btn {
+  background: #7B2D26;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* SECTION TITLE */
+.section-title {
+  text-align: center;
+  margin-top: 60px;
+  font-family: 'Playfair Display';
+  font-size: 30px;
+
+  /* GOLD TEXT */
+  background: linear-gradient(45deg, #D4AF37, #FFD700, #B8962E);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* GALLERY */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+
+.card p {
+  padding: 14px;
+  text-align: center;
+}
+
+/* ABOUT */
+.about {
+  text-align: center;
+  padding: 60px 20px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.about p {
+  font-size: 19px;
+  line-height: 1.8;
+  color: #444;
+}
+
+/* CONTACT */
+
+.contact div {
+  flex-direction: row;
+}
+
+@media(max-width: 500px) {
+  .contact div {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.contact {
+  text-align: center;
+  padding: 50px;
+}
+
+.insta-btn {
+  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+  color: white;
+  padding: 12px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.insta-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.whatsapp-btn {
+  background: #25D366; /* same as product page */
+}
+
+.whatsapp-btn:hover {
+  background: #1ebe5d;
+  transform: translateY(-2px);
+}
+
+/* FOOTER */
+footer {
+  background: #7B2D26;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">
+  <img src="images/logo1.png" alt="logo">
+  <span>MEGHAVARNAM</span>
+</div>
+
+  <div class="nav">
+    <a href="#active">HOME</a>
+    <a href="#collection">COLLECTION</a>
+    <a href="#about">ABOUT</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Elegance in Every Thread</h1>
+    <p>Handpicked sarees curated with love</p>
+    <a class="btn" href="#collection">Shop Now</a>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<h2 class="section-title" id="collection">Our Collection</h2>
+<div class="gallery" id="gallery"></div>
+
+<!-- ABOUT -->
+<div class="about" id="about">
+  <h2 class="section-title">About Us</h2>
+  <p>
+    Meghavarnam Sarees is dedicated to preserving India’s rich textile heritage by offering a carefully curated collection of handpicked sarees that celebrate the artistry of master weavers. Our brand is built on the philosophy that a saree is not just a garment, but a timeless story of culture, grace, and individuality.
+  </p>
+</div>
+
+<!-- CONTACT -->
+<div class="contact" id="contact">
+  <h2 class="section-title">Contact Us</h2>
+
+  <div style="display:flex; justify-content:center; gap:15px; flex-wrap:wrap;">
+    
+    <!-- WhatsApp Button -->
+     <a class="btn whatsapp-btn" 
+    href="https://wa.me/918129066225?text=Hi%20I%20am%20interested%20in%20your%20sarees" 
+    target="_blank">
+    WhatsApp
+  </a>
+
+    <!-- Instagram Button -->
+    <a class="insta-btn" 
+       href="https://instagram.com/meghavarnamsarees" 
+       target="_blank">
+       Instagram
+    </a>
+
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+fetch("https://docs.google.com/spreadsheets/d/e/2PACX-1vRfrWR1SnNevBUZqpZMePEhPH60aeO_HJ2GTDXKwB6aOiqzb69Dlvhmz44hLr27QZLnSPk96f6is05B/pub?output=csv")
+  .then(res => res.text())
+  .then(csv => {
+    const rows = csv.trim().split("\n");
+
+    // headers
+    const headers = rows[0].split(",").map(h => h.replace(/"/g, "").trim());
+
+    let html = "";
+
+    for (let i = 1; i < rows.length; i++) {
+
+      if (!rows[i].trim()) continue; // skip empty rows
+
+      const cols = rows[i].match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g);
+
+      let obj = {};
+
+      cols.forEach((val, index) => {
+        obj[headers[index]] = val.replace(/"/g, "").trim();
+      });
+
+      // DEBUG (optional)
+      console.log(obj);
+
+      if (obj.Name && obj.Image1) {
+        html += `
+        <div class="card">
+          <a href="product.html?name=${encodeURIComponent(obj.Name)}&price=${obj.Price}&img1=${obj.Image1}&img2=${obj.Image2}&img3=${obj.Image3}&img4=${obj.Image4}&img5=${obj.Image5}&details=${encodeURIComponent(obj.ProductDetails)}">
+            <img src="${obj.Image1}">
+          </a>
+          <p>${obj.Name} - ₹${obj.Price}</p>
+        </div>
+        `;
+      }
+    }
+
+    document.getElementById("gallery").innerHTML = html;
+  })
+  .catch(err => {
+    console.error(err);
+    document.getElementById("gallery").innerHTML =
+      "<p style='text-align:center;'>Failed to load products</p>";
+  });
+</script>
+
+<footer>
+  © 2026 Meghavarnam Sarees
+</footer>
+
+</body>
+</html>
